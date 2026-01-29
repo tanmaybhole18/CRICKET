@@ -7,6 +7,8 @@ import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Trash2, Plus, Trophy } from 'lucide-react';
 
+import { motion } from 'framer-motion';
+
 export default function TournamentSetup() {
     const { createTournament } = useTournament();
     const [name, setName] = useState('');
@@ -38,9 +40,14 @@ export default function TournamentSetup() {
     };
 
     return (
-        <div className="container max-w-2xl mx-auto py-12">
+        <motion.div
+            initial={{ opacity: 0, scale: 0.95 }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{ duration: 0.5, ease: "easeOut" }}
+            className="container max-w-2xl mx-auto py-12"
+        >
             <div className="flex justify-center mb-8">
-                <Trophy className="w-16 h-16 text-primary animate-bounce" />
+                <Trophy className="w-16 h-16 text-primary" />
             </div>
             <Card>
                 <CardHeader>
@@ -109,6 +116,6 @@ export default function TournamentSetup() {
                     </Button>
                 </CardFooter>
             </Card>
-        </div>
+        </motion.div>
     );
 }

@@ -7,10 +7,19 @@ import { Button } from '@/components/ui/button';
 import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
 import { RefreshCw } from 'lucide-react';
 
+import { useState } from 'react';
+import LandingPage from '@/components/LandingPage';
+
 export default function Home() {
   const { state, resetTournament } = useTournament();
+  const [showLanding, setShowLanding] = useState(true);
 
-  // Prevent flash of unstyled content or hydration mismatch on setup
+  // Show landing page first if nothing is initialized
+  if (!state.isInitialized && showLanding) {
+    return <LandingPage onStart={() => setShowLanding(false)} />;
+  }
+
+  // Then show setup
   if (!state.isInitialized) {
     return <TournamentSetup />;
   }
